@@ -1,0 +1,51 @@
+[[extend 'layout.html']]
+
+<div class="padding">
+    <div class="row">
+        <h3 class="max">[[=T('Liste des Paiements')]]</h3>
+        <a class="button primary" href="[[=URL('addpayment')]]">
+            <i>add</i>
+            <span>[[=T('Nouveau')]]</span>
+        </a>
+    </div>
+
+    <article class="no-padding">
+        <div class="table-container">
+            <table class="border margin">
+                <thead>
+                    <tr>
+                        <th>[[=T('Date')]]</th>
+                        <th>[[=T('Client')]]</th>
+                        <th>[[=T('Objet')]]</th>
+                        <th>[[=T('Montant')]]</th>
+                        <th>[[=T('Status')]]</th>
+                        <th>[[=T('ID')]]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    [[for p in payments:]]
+                    <tr>
+                        <td>[[=p['date']]]</td>
+                        <td>[[=p['customer']]]</td>
+                        <td>[[=p['description']]]</td>
+                        <td>[[=p['amount']]] [[=p['currency']]]</td>
+                        <td>
+                            <nav>
+                                <div class="chip [[='green white-text' if p['status'] == 'captured' else 'orange white-text']]">
+                                    [[=p['status']]]
+                                </div>
+                            </nav>
+                        </td>
+                        <td>
+                            <a href="[[=URL('payment', p['id'])]]" class="button circle transparent">
+                                <i>visibility</i>
+                            </a>
+                            <small>[[=p['id']]]</small>
+                        </td>
+                    </tr>
+                    [[pass]]
+                </tbody>
+            </table>
+        </div>
+    </article>
+</div>

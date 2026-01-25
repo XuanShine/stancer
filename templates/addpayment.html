@@ -1,0 +1,93 @@
+[[extend 'layout.html']]
+
+[[block page_head]]
+<script src="https://unpkg.com/htmx.org@1.9.10"></script>
+[[end]]
+
+<div class="padding">
+    <h3 class="center-align">[[=T('Add Payment')]]</h3>
+    
+    <article class="no-padding">
+        <div class="padding">
+            <form hx-post="[[=URL('addpayment')]]" hx-target="#form-result" hx-swap="outerHTML">
+                <!-- Primary Fields -->
+                <div id="primary-fields">
+                    <div class="field label border">
+                        <input type="text" name="client_name" required>
+                        <label>[[=T('Nom du Client')]]</label>
+                    </div>
+
+                    <div class="field label border">
+                        <input type="text" name="subject" required>
+                        <label>[[=T('Objet')]]</label>
+                    </div>
+
+                    <div class="field label border prefix">
+                        <i>euro</i>
+                        <input type="number" step="0.01" name="amount" required>
+                        <label>[[=T('Montant')]]</label>
+                    </div>
+
+                    <div class="field label border prefix">
+                        <i>email</i>
+                        <input type="email" name="email" required>
+                        <label>[[=T('Email')]]</label>
+                    </div>
+
+                    <div class="field label border prefix">
+                        <i>phone</i>
+                        <input type="tel" name="phone">
+                        <label>[[=T('Telephone')]]</label>
+                    </div>
+
+                    <div class="row scroll margin-top">
+                        <button type="submit" class="primary" name="ignore_extra" value="true">
+                            <i>link</i>
+                            <span>[[=T('Créer le lien')]]</span>
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- Extra Fields (Initially Hidden) 
+                <div id="extra-fields" class="none">
+                    <hr class="large">
+                    <div class="field label border">
+                        <input type="text" name="chambre">
+                        <label>[[=T('Chambre')]]</label>
+                    </div>
+                    <div class="field label border">
+                        <input type="text" name="boitier">
+                        <label>[[=T('Boitier')]]</label>
+                    </div>
+                    <div class="field label border">
+                        <input type="text" name="code">
+                        <label>[[=T('Code')]]</label>
+                    </div>
+                    
+                    <hr class="large">
+                    
+                    <div class="row scroll">
+                        <button class="orange secondary" type="submit" name="ignore_extra" value="true">
+                            <i>send</i>
+                            <span>[[=T('Ignorer les instructions')]]</span>
+                        </button>
+                        <button class="primary" type="submit">
+                            <i>send</i>
+                            <span>[[=T('Envoyer tout')]]</span>
+                        </button>
+                    </div>
+
+                    <div class="notice yellow1 white-text margin mt-4">
+                        <i>warning</i>
+                        <div class="max">
+                            <h6>[[=T('Attention :')]]</h6>
+                            <div>[[=T('Attention à bien mettre le séjour "En Cours", la lettre du boitier au début du nom et à mettre la carte dans le boitier.')]]</div>
+                        </div>
+                    </div>
+                </div> {% endcomment %}
+                -->
+            </form>
+            <div id="form-result" class="margin"></div>
+        </div>
+    </article>
+</div>

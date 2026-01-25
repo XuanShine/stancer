@@ -1,0 +1,6 @@
+import sys
+import os
+
+# Add the workspace root to sys.path
+root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+sys.path.insert(0, root_dir)

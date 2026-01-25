@@ -1,0 +1,87 @@
+[[extend 'layout.html']]
+
+<div class="padding">
+    <div class="row items-center margin-bottom">
+        <a href="[[=URL('listpayment')]]" class="button circle transparent">
+            <i>arrow_back</i>
+        </a>
+        <h3 class="max">[[=T('Détails du Paiement')]]</h3>
+        
+        <button class="button primary" 
+                hx-get="[[=URL('check_payment_status', payment.stancer_payment_id)]]" 
+                hx-target="#status-result"
+                hx-swap="innerHTML">
+            <i>refresh</i>
+            <span>[[=T('Actualiser')]]</span>
+        </button>
+    </div>
+
+    <div class="grid">
+        <div class="s12 m10 l8">
+            <article class="border no-padding">
+                <div class="padding">
+                    <div class="row">
+                        <div class="max">
+                            <h5>[[=payment.description or T('Sans objet')]]</h5>
+                            <p class="grey-text">ID Stancer: [[=payment.stancer_payment_id]]</p>
+                        </div>
+                        <div id="payment-status-container">
+                            <nav>
+                                [[status = payment.status]]
+                                [[color = "green" if status == "captured" else "orange"]]
+                                [[if status in ["failed", "refused"]: color = "red"]]
+                                <div class="chip [[=color]] white-text">
+                                    <i>[[='check' if status == 'captured' else 'sync' if status == 'pending' else 'error']]</i>
+                                    <span>[[=status.upper()]]</span>
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="divider margin-top margin-bottom"></div>
+
+                    <div class="grid">
+                        <div class="s6">
+                            <div class="grey-text">[[=T('Montant')]]</div>
+                            <h4 class="no-margin primary-text">[[=payment.amount]] €</h4>
+                        </div>
+                        <div class="s6">
+                            <div class="grey-text">[[=T('Status Local')]]</div>
+                            <div>[[=payment.status]]</div>
+                        </div>
+                    </div>
+
+                    <div class="space"></div>
+
+                    <div class="grid">
+                        <div class="s6">
+                            <div class="grey-text">[[=T('Créé le')]]</div>
+                            <div>[[=payment.created_on.strftime('%d/%m/%Y %H:%M') if payment.created_on else '--']]</div>
+                        </div>
+                        <div class="s6">
+                            <div class="grey-text">[[=T('Payé le')]]</div>
+                            <div id="paid-on-container">
+                                [[=payment.paid_on.strftime('%d/%m/%Y %H:%M') if payment.paid_on else T('En attente...')]]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="padding tertiary-container">
+                    <p class="small-text no-margin">
+                        <i>info</i>
+                        [[=T('Cette page s\'actualise automatiquement toutes les 30 secondes.')]]
+                    </p>
+                </div>
+
+                <!-- HTMX Polling Trigger -->
+                <div hx-get="[[=URL('check_payment_status', payment.stancer_payment_id)]]" 
+                     hx-trigger="every 30s" 
+                     hx-swap="none">
+                </div>
+                
+                <div id="status-result" class="none"></div>
+            </article>
+        </div>
+    </div>
+</div>
